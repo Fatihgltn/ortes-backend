@@ -13,7 +13,7 @@ app = FastAPI(title="ORTES Sistem")
 # Render'daki 'Environment Variable'dan okuyacak
 def get_db_connection():
     # Buraya Supabase Linkini Render ayarlarından vereceğiz
-    db_url = os.environ.get("postgresql://postgres:ortesdoğalgaz@db.rbxmpuxfwkvwvueqdzul.supabase.co:5432/postgres") 
+    db_url = os.environ.get("https://ortes-backend.onrender.com/") 
     conn = psycopg2.connect(db_url, cursor_factory=RealDictCursor)
     return conn
 
@@ -236,4 +236,5 @@ def reset():
     c.execute("DROP TABLE IF EXISTS admin");
     conn.commit(); conn.close()
     init_db() # Tekrar oluştur
+
     return {"mesaj": "OK"}
